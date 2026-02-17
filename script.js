@@ -1,16 +1,18 @@
 // Using javascript, create a function that generates and returns a random excuse with the following structure:
-let who = ['El perro','Mi abuela','Mi tortuga','Mi canario', 'Mi gato'];
-let what = ['se comió','aplastó','robó','rompió', 'ensució'];
-let when = ['antes de clases','justo cuando terminé','mientras almorzaba','mientras yo rezaba'];
+let who = ['The dog', 'My grandma', 'The mailman', 'My bird'];
+let action = ['ate', 'peed', 'crushed', 'broke'];
+let what = ['my homework', 'my phone', 'the car'];
+let when = ['before the class', 'when I was sleeping', 'while I was exercising', 'during my lunch', 'while I was praying'];
 
-function excuseGenerator(quien, que, cuando){
-    numQuien = Math.floor(Math.random() * quien.length);
-    numQue = Math.floor(Math.random() * que.length);
-    numCuando = Math.floor(Math.random() * cuando.length);
-    return quien[numQuien] + " " + que[numQue] + " " + "mi tarea" + " " + cuando[numCuando];
+function excuseGenerator() {
+    let numWho = Math.floor(Math.random() * 4);
+    let numAction = Math.floor(Math.random() * 4);
+    let numWhat = Math.floor(Math.random() * 3);
+    let numWhen = Math.floor(Math.random() * 5);
+    return who[numWho] + " " + action[numAction] + " " + what[numWhat] + " " + when[numWhen];
 }
-function onLoad(){
+function onLoad() {
     var excusa = document.getElementById('excuse');
-    excusa.innerHTML = excuseGenerator(who, what, when);
+    excusa.innerHTML = excuseGenerator();
 }
 window.onload = onLoad;
